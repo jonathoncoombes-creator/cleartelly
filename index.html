@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en-AU" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearTelly Care | Simple, Ad-Free Smart TVs for Seniors &amp; Families</title>
+  <meta name="description" content="ClearTelly Care simplifies Smart TV interfaces for seniors, families, and retirement villages across Australia. Large tiles, zero ads, Family Photo Sync, and friendly local support." />
+
+  <!-- Google Fonts: Inter for high legibility & Nunito for warm rounded brand headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1B3B6F',
+              dark: '#12294F',
+              light: '#2A5298',
+              soft: '#EEF3FA'
+            },
+            cream: {
+              DEFAULT: '#FDFBF7',
+              warm: '#F6F1E7'
+            },
+            brandGreen: {
+              DEFAULT: '#4CAF50',
+              dark: '#3B8E3E',
+              light: '#EBF7EC',
+              tile: '#5CB85C'
+            },
+            tileAmber: '#F5A623',
+            tileCoral: '#E85D44',
+            tileSky: '#5BC0DE'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            rounded: ['Nunito', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Root font-size scaling for the Senior Text Size Accessibility Toggle */
+    html {
+      font-size: 16px;
+      transition: font-size 0.2s ease;
+    }
+    html.text-large {
+      font-size: 19px;
+    }
+
+    /* Smooth accordion and focus visibility for keyboard/accessibility users */
+    :focus-visible {
+      outline: 3px solid #4CAF50;
+      outline-offset: 2px;
+    }
+
+    /* Subtle Ken Burns slow pan for the Family Photo Sync simulator */
+    @keyframes gentlePan {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.05) translate(-1%, -1%); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+    .animate-gentle-pan {
+      animation: gentlePan 12s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-cream text-slate-800 font-sans antialiased selection:bg-brandGreen/20 selection:text-navy overflow-x-hidden">
+
+  <!-- ==================== 1. STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <!-- Top Accessibility & Quick Call Utility Bar -->
+    <div class="bg-navy text-white text-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-4 flex-wrap">
+          <span class="inline-flex items-center gap-1.5 font-medium">
+            <svg class="w-4 h-4 text-brandGreen shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+            Police-Checked Local Technician
+          </span>
+          <span class="hidden sm:inline text-white/40">|</span>
+          <a href="tel:0400123456" class="inline-flex items-center gap-1.5 font-bold text-amber-300 hover:text-white transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+            </svg>
+            Friendly Phone Help: 0400 123 456
+          </a>
+        </div>
+
+        <!-- Text Size Accessibility Toggle -->
+        <div class="flex items-center gap-2" role="group" aria-label="Text size accessibility control">
+          <span class="text-xs sm:text-sm text-slate-200 font-medium">Text Size:</span>
+          <div class="inline-flex rounded-lg bg-navy-dark p-0.5 border border-white/20">
+            <button
+              id="btn-text-normal"
+              type="button"
+              onclick="setTextSize('normal')"
+              aria-pressed="true"
+              class="px-2.5 py-1 rounded-md text-xs font-bold transition-all bg-white text-navy shadow-sm cursor-pointer"
+            >
+              Normal
+            </button>
+            <button
+              id="btn-text-large"
+              type="button"
+              onclick="setTextSize('large')"
+              aria-pressed="false"
+              class="px-2.5 py-1 rounded-md text-xs font-bold transition-all text-white hover:bg-white/10 cursor-pointer"
+            >
+              Large A+
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Brand Logo (Inline SVG) -->
+        <a href="#top" class="flex items-center gap-3 shrink-0 group rounded-xl p-1" aria-label="ClearTelly Care Home">
+          <svg class="w-12 h-12 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 100 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Green Checkmark-Shaped Antenna on Top -->
+            <path d="M36 16 L47 28 L69 7" stroke="#5CB85C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Rounded Navy TV Frame -->
+            <rect x="8" y="28" width="84" height="60" rx="16" fill="#FFFFFF" stroke="#1B3B6F" stroke-width="8" />
+            <!-- 4 Large Colorful Screen Tiles -->
+            <rect x="18" y="38" width="29" height="18" rx="5.5" fill="#F5A623" />
+            <rect x="53" y="38" width="29" height="18" rx="5.5" fill="#E85D44" />
+            <rect x="18" y="61" width="29" height="18" rx="5.5" fill="#5BC0DE" />
+            <rect x="53" y="61" width="29" height="18" rx="5.5" fill="#5CB85C" />
+          </svg>
+          <span class="font-rounded font-extrabold text-2xl tracking-tight leading-none">
+            <span class="text-navy">ClearTelly</span> <span class="text-brandGreen">Care</span>
+          </span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700" aria-label="Main navigation">
+          <a href="#how-it-works" class="hover:text-navy transition-colors py-2">How It Works</a>
+          <a href="#services" class="hover:text-navy transition-colors py-2">Services</a>
+          <a href="#care-plans" class="hover:text-navy transition-colors py-2">Care Plans</a>
+          <a href="#photo-sync" class="hover:text-navy transition-colors py-2">Family Photo Sync</a>
+          <a href="#who-we-help" class="hover:text-navy transition-colors py-2">Villages &amp; B2B</a>
+          <a href="#faq" class="hover:text-navy transition-colors py-2">FAQ</a>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="#quote-booking" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-brandGreen hover:bg-brandGreen-dark text-white font-bold text-sm shadow-md hover:shadow-lg transition-all">
+            Book a Setup
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="lg:hidden p-3 rounded-xl border border-slate-200 text-navy hover:bg-slate-50 transition-colors"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#how-it-works" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-slate-800 hover:bg-navy-soft hover:text-navy">How It Works</a>
+      <a href="#services" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-slate-800 hover:bg-navy-soft hover:text-navy">Services &amp; Pricing</a>
+      <a href="#care-plans" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-slate-800 hover:bg-navy-soft hover:text-navy">Care Plans</a>
+      <a href="#photo-sync" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-slate-800 hover:bg-navy-soft hover:text-navy">Family Photo Sync</a>
+      <a href="#who-we-help" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-slate-800 hover:bg-navy-soft hover:text-navy">Villages &amp; B2B</a>
+      <a href="#faq" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-slate-800 hover:bg-navy-soft hover:text-navy">FAQ</a>
+      <div class="pt-3 flex flex-col gap-2">
+        <a href="#quote-booking" onclick="closeMobileMenu()" class="w-full text-center px-5 py-3.5 rounded-xl bg-brandGreen hover:bg-brandGreen-dark text-white font-bold shadow-md">
+          Book a Setup ($199)
+        </a>
+        <a href="tel:0400123456" class="w-full text-center px-5 py-3 rounded-xl bg-navy-soft text-navy font-bold">
+          Call 0400 123 456
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 2. HERO SECTION WITH INTERACTIVE TV SIMULATOR ==================== -->
+    <section id="how-it-works" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 bg-gradient-to-b from-white to-cream border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Copy & CTAs -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandGreen-light text-brandGreen-dark font-bold text-sm border border-brandGreen/20">
+              <span class="w-2.5 h-2.5 rounded-full bg-brandGreen"></span>
+              Australian Local TV Concierge Service
+            </div>
+
+            <h1 class="font-rounded font-black text-4xl sm:text-5xl text-navy leading-tight tracking-tight">
+              Make Your Smart TV Simple Again
+            </h1>
+
+            <p class="text-lg text-slate-700 leading-relaxed">
+              Modern Smart TVs are packed with confusing menus, pop-up ads, and buried inputs. We transform your television into a calm, large-tile screen with only the channels and apps you actually watch—backed by friendly Australian phone support.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <a href="#quote-booking" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-brandGreen hover:bg-brandGreen-dark text-white font-bold text-base shadow-lg hover:shadow-xl transition-all">
+                Get an Instant Quote
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <a href="tel:0400123456" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white hover:bg-navy-soft text-navy font-bold text-base border-2 border-navy/20 transition-all">
+                <svg class="w-5 h-5 text-brandGreen" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                </svg>
+                0400 123 456
+              </a>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-200">
+              <div class="flex items-center gap-2.5 text-sm font-semibold text-navy">
+                <span class="w-8 h-8 rounded-lg bg-brandGreen-light text-brandGreen-dark flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                </span>
+                Police-Checked Local Tech
+              </div>
+              <div class="flex items-center gap-2.5 text-sm font-semibold text-navy">
+                <span class="w-8 h-8 rounded-lg bg-brandGreen-light text-brandGreen-dark flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                </span>
+                No Lock-In Contracts
+              </div>
+              <div class="flex items-center gap-2.5 text-sm font-semibold text-navy">
+                <span class="w-8 h-8 rounded-lg bg-brandGreen-light text-brandGreen-dark flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                </span>
+                Works on Any TV
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive TV Screen Preview Simulator -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-xl border border-slate-200">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Interactive TV Preview — Click to Compare</span>
+                <!-- 3 Clickable Simulator Tabs -->
+                <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl" role="tablist" aria-label="TV Screen Simulator Modes">
+                  <button
+                    id="tab-before"
+                    role="tab"
+                    type="button"
+                    aria-selected="false"
+                    onclick="switchTvMode('before')"
+                    class="px-2.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-navy cursor-pointer"
+                  >
+                    Before: Cluttered
+                  </button>
+                  <button
+                    id="tab-after"
+                    role="tab"
+                    type="button"
+                    aria-selected="true"
+                    onclick="switchTvMode('after')"
+                    class="px-2.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-navy text-white shadow-sm cursor-pointer"
+                  >
+                    After: Easy Screen
+                  </button>
+                  <button
+                    id="tab-photos"
+                    role="tab"
+                    type="button"
+                    aria-selected="false"
+                    onclick="switchTvMode('photos')"
+                    class="px-2.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-navy cursor-pointer"
+                  >
+                    Family Photo Sync
+                  </button>
+                </div>
+              </div>
+
+              <!-- TV Bezel Frame -->
+              <div class="relative bg-slate-900 rounded-2xl p-2.5 sm:p-3.5 shadow-inner border-4 border-slate-800">
+                <!-- Screen Container (16:10 aspect feel on desktop, flexible on mobile) -->
+                <div class="relative rounded-xl overflow-hidden bg-slate-950 min-h-[300px] sm:min-h-[340px] flex flex-col justify-between">
+
+                  <!-- VIEW A: BEFORE (CLUTTERED SMART TV) -->
+                  <div id="tv-view-before" class="hidden p-3 sm:p-4 bg-gradient-to-br from-slate-900 via-zinc-900 to-slate-950 text-white h-full flex-1 flex flex-col justify-between gap-2.5">
+                    <!-- Confusing Top Bar -->
+                    <div class="flex items-center justify-between text-[10px] sm:text-xs text-slate-400 border-b border-white/10 pb-2 overflow-hidden">
+                      <div class="flex items-center gap-2 whitespace-nowrap">
+                        <span class="px-1.5 py-0.5 rounded bg-red-600 text-white font-bold">AD</span>
+                        <span>For You</span>
+                        <span>Shop</span>
+                        <span>Apps</span>
+                        <span>Inputs</span>
+                        <span class="hidden sm:inline">Live Channels</span>
+                        <span class="hidden sm:inline">Settings</span>
+                      </div>
+                      <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 whitespace-nowrap">⚠ Update Required</span>
+                    </div>
+
+                    <!-- Giant Sponsored Ad Banner -->
+                    <div class="rounded-lg bg-gradient-to-r from-purple-900 via-fuchsia-900 to-red-900 p-3 border border-white/15 flex items-center justify-between gap-2">
+                      <div>
+                        <span class="inline-block text-[10px] uppercase bg-yellow-400 text-black font-black px-1.5 py-0.5 rounded mb-1">Sponsored Promo</span>
+                        <p class="font-bold text-sm sm:text-base leading-tight">Sign Up Now! 4K Mega Action Bundle — $24.99/mo</p>
+                        <p class="text-[11px] text-white/70 mt-0.5">Auto-plays loud trailer • Terms apply • Press OK to subscribe</p>
+                      </div>
+                      <div class="hidden sm:flex flex-col items-end gap-1 shrink-0">
+                        <span class="px-2 py-1 rounded bg-white/15 text-[10px]">HDMI 2: No Signal</span>
+                        <span class="px-2 py-1 rounded bg-red-500/30 text-[10px] text-red-200">Account Sign-In Expired</span>
+                      </div>
+                    </div>
+
+                    <!-- Row of Tiny Confusing Icons -->
+                    <div>
+                      <p class="text-[10px] text-slate-400 uppercase tracking-wide mb-1.5">Recommended Apps &amp; Sponsored Rows (14 of 38)</p>
+                      <div class="grid grid-cols-5 sm:grid-cols-6 gap-1.5">
+                        <div class="h-11 rounded bg-slate-800 border border-white/10 flex flex-col items-center justify-center text-[9px] text-slate-300">ShopTV<span class="text-[8px] text-amber-400">AD</span></div>
+                        <div class="h-11 rounded bg-slate-800 border border-white/10 flex flex-col items-center justify-center text-[9px] text-slate-300">GameHub</div>
+                        <div class="h-11 rounded bg-slate-800 border border-white/10 flex flex-col items-center justify-center text-[9px] text-slate-300">CryptoTV</div>
+                        <div class="h-11 rounded bg-slate-800 border border-white/10 flex flex-col items-center justify-center text-[9px] text-slate-300">RentNow</div>
+                        <div class="h-11 rounded bg-slate-800 border border-white/10 flex flex-col items-center justify-center text-[9px] text-slate-300">LiveTV?</div>
+                        <div class="hidden sm:flex h-11 rounded bg-slate-800 border border-white/10 flex-col items-center justify-center text-[9px] text-slate-300">More...</div>
+                      </div>
+                    </div>
+
+                    <!-- Bottom Error Toast -->
+                    <div class="flex items-center justify-between text-[11px] bg-black/50 rounded-lg px-3 py-2 text-slate-300">
+                      <span>Where is Channel 7 or ABC? Press Source &gt; HDMI 1 &gt; Antenna...</span>
+                      <span class="text-red-400 font-bold shrink-0 ml-2">Cluttered</span>
+                    </div>
+                  </div>
+
+                  <!-- VIEW B: AFTER (CLEARTELLY EASY SCREEN) -->
+                  <div id="tv-view-after" class="p-4 sm:p-5 bg-gradient-to-br from-navy-dark via-navy to-slate-900 text-white h-full flex-1 flex flex-col justify-between gap-4">
+                    <!-- Clean Top Bar with Friendly Clock -->
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brandGreen"></span>
+                        <span class="font-rounded font-extrabold text-sm sm:text-base tracking-wide text-white/95">Welcome Home, Margaret</span>
+                      </div>
+                      <div class="text-right">
+                        <div class="font-rounded font-extrabold text-lg sm:text-xl leading-none">6:45 PM</div>
+                        <div class="text-[11px] text-sky-200">Tue, 24 Nov • 22°C</div>
+                      </div>
+                    </div>
+
+                    <!-- 4 Giant High-Contrast Clickable Tiles -->
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4 flex-1">
+                      <button type="button" onclick="simulateTileClick('Live TV (Free-to-Air)')" class="group rounded-2xl bg-tileAmber hover:brightness-105 text-slate-950 p-4 flex flex-col items-center justify-center gap-1.5 shadow-lg transition-transform hover:scale-[1.02] cursor-pointer text-center">
+                        <svg class="w-8 h-8 sm:w-9 sm:h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125z" /></svg>
+                        <span class="font-rounded font-black text-base sm:text-xl leading-tight">Live TV</span>
+                        <span class="text-[11px] font-bold opacity-80">ABC, 7, 9, 10, SBS</span>
+                      </button>
+
+                      <button type="button" onclick="simulateTileClick('ABC iview')" class="group rounded-2xl bg-tileSky hover:brightness-105 text-slate-950 p-4 flex flex-col items-center justify-center gap-1.5 shadow-lg transition-transform hover:scale-[1.02] cursor-pointer text-center">
+                        <svg class="w-8 h-8 sm:w-9 sm:h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" /></svg>
+                        <span class="font-rounded font-black text-base sm:text-xl leading-tight">ABC iview</span>
+                        <span class="text-[11px] font-bold opacity-80">Free Catch-Up</span>
+                      </button>
+
+                      <button type="button" onclick="simulateTileClick('SBS On Demand')" class="group rounded-2xl bg-brandGreen-tile hover:brightness-105 text-white p-4 flex flex-col items-center justify-center gap-1.5 shadow-lg transition-transform hover:scale-[1.02] cursor-pointer text-center">
+                        <svg class="w-8 h-8 sm:w-9 sm:h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582" /></svg>
+                        <span class="font-rounded font-black text-base sm:text-xl leading-tight">SBS On Demand</span>
+                        <span class="text-[11px] font-bold opacity-90">Movies &amp; Documentaries</span>
+                      </button>
+
+                      <button type="button" onclick="simulateTileClick('Netflix')" class="group rounded-2xl bg-tileCoral hover:brightness-105 text-white p-4 flex flex-col items-center justify-center gap-1.5 shadow-lg transition-transform hover:scale-[1.02] cursor-pointer text-center">
+                        <svg class="w-8 h-8 sm:w-9 sm:h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125" /></svg>
+                        <span class="font-rounded font-black text-base sm:text-xl leading-tight">Netflix</span>
+                        <span class="text-[11px] font-bold opacity-90">Your Favourite Series</span>
+                      </button>
+                    </div>
+
+                    <!-- Interactive Status Footer -->
+                    <div id="tv-tile-status" class="flex items-center justify-between text-xs bg-white/10 rounded-xl px-3.5 py-2 text-sky-100">
+                      <span>Zero ads • Settings PIN-locked • Click any tile above to test</span>
+                      <span class="font-bold text-brandGreen-light">Easy Mode</span>
+                    </div>
+                  </div>
+
+                  <!-- VIEW C: FAMILY PHOTO SYNC SCREENSAVER -->
+                  <div id="tv-view-photos" class="hidden relative h-full flex-1 min-h-[300px] sm:min-h-[340px] bg-gradient-to-br from-amber-100 via-orange-50 to-sky-100 overflow-hidden flex flex-col justify-between p-4 sm:p-5">
+                    <!-- Warm Illustrated Family Memory Scene (Inline SVG so it never breaks) -->
+                    <div id="photo-slide-art" class="absolute inset-0 animate-gentle-pan">
+                      <svg class="w-full h-full object-cover" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#38BDF8" />
+                            <stop offset="65%" stop-color="#BAE6FD" />
+                            <stop offset="100%" stop-color="#FEF3C7" />
+                          </linearGradient>
+                          <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0284C7" />
+                            <stop offset="100%" stop-color="#0369A1" />
+                          </linearGradient>
+                        </defs>
+                        <!-- Sunny Australian Beach Backdrop -->
+                        <rect width="800" height="500" fill="url(#skyGrad)" />
+                        <circle cx="670" cy="95" r="46" fill="#FDE047" opacity="0.9" />
+                        <!-- Distant Headland -->
+                        <path d="M0 290 Q180 230 370 280 T800 275 L800 340 L0 340 Z" fill="#0F766E" opacity="0.45" />
+                        <!-- Ocean -->
+                        <rect y="305" width="800" height="80" fill="url(#oceanGrad)" />
+                        <!-- Golden Beach Sand -->
+                        <path d="M0 365 Q260 340 520 365 T800 355 L800 500 L0 500 Z" fill="#FDE68A" />
+                        <!-- Warm Family Silhouettes (Grandkids & Parents at the Beach) -->
+                        <g transform="translate(240, 265)">
+                          <!-- Adult 1 -->
+                          <circle cx="40" cy="25" r="18" fill="#1B3B6F" />
+                          <path d="M18 48 C18 42 62 42 62 48 L66 135 L14 135 Z" fill="#1B3B6F" />
+                          <!-- Child 1 -->
+                          <circle cx="95" cy="58" r="14" fill="#E85D44" />
+                          <path d="M78 76 C78 72 112 72 112 76 L115 135 L75 135 Z" fill="#E85D44" />
+                          <!-- Child 2 -->
+                          <circle cx="145" cy="64" r="13" fill="#4CAF50" />
+                          <path d="M130 81 C130 77 160 77 160 81 L162 135 L128 135 Z" fill="#4CAF50" />
+                          <!-- Adult 2 -->
+                          <circle cx="200" cy="28" r="18" fill="#1B3B6F" />
+                          <path d="M178 51 C178 45 222 45 222 51 L226 135 L174 135 Z" fill="#1B3B6F" />
+                          <!-- Beach Ball -->
+                          <circle cx="265" cy="118" r="18" fill="#F5A623" stroke="#FFFFFF" stroke-width="3" />
+                        </g>
+                        <!-- Soft Dark Gradient Vignette for Readable Overlay Text -->
+                        <rect width="800" height="500" fill="linear-gradient(to top, rgba(15,23,42,0.85), rgba(15,23,42,0.1))" opacity="0.25" />
+                      </svg>
+                    </div>
+
+                    <!-- Top Badge: Who Sent the Photo -->
+                    <div class="relative z-10 flex items-center justify-between gap-2">
+                      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/75 backdrop-blur-md text-white text-xs font-semibold shadow-md">
+                        <span class="w-2 h-2 rounded-full bg-brandGreen"></span>
+                        <span id="photo-sender">Sent by Sarah (Daughter) • 12 mins ago</span>
+                      </div>
+                      <button type="button" onclick="nextPhotoCaption()" class="px-3 py-1.5 rounded-full bg-white/90 hover:bg-white text-navy text-xs font-bold shadow cursor-pointer transition-colors">
+                        Next Photo →
+                      </button>
+                    </div>
+
+                    <!-- Bottom Overlay: Caption + Large Clock & Weather -->
+                    <div class="relative z-10 bg-slate-900/75 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-2 shadow-lg">
+                      <div>
+                        <p id="photo-caption" class="font-rounded font-bold text-base sm:text-lg leading-snug">
+                          “Sunday afternoon at Merewether Beach with the grandkids!”
+                        </p>
+                        <p class="text-xs text-slate-300 mt-0.5">Press any button on your remote to return to your Easy Screen</p>
+                      </div>
+                      <div class="sm:text-right shrink-0 border-t sm:border-t-0 border-white/15 pt-2 sm:pt-0">
+                        <div class="font-rounded font-black text-2xl leading-none">6:45 PM</div>
+                        <div class="text-xs text-amber-300 font-semibold mt-0.5">Newcastle • 22°C Clear</div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- TV Stand Foot -->
+                <div class="mt-2 flex items-center justify-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brandGreen"></span>
+                  <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">ClearTelly Care Display</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. CORE SERVICES & TRANSPARENT SETUP PRICING ==================== -->
+    <section id="services" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-3 mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-navy-soft text-navy font-bold text-xs uppercase tracking-wider">Transparent Australian Pricing</span>
+          <h2 class="font-rounded font-black text-3xl sm:text-4xl text-navy">Simple, Upfront Setup &amp; Hardware</h2>
+          <p class="text-lg text-slate-600">
+            No confusing hourly rates or surprise fees. Everything is set up cleanly in your home in under 45 minutes.
+          </p>
+        </div>
+
+        <!-- 3 Core Service Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Card 1: Custom UI Setup -->
+          <div class="rounded-3xl bg-cream border-2 border-navy/15 p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="w-12 h-12 rounded-2xl bg-navy text-white flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+                </span>
+                <span class="px-3 py-1 rounded-full bg-navy-soft text-navy font-bold text-xs">Core Service</span>
+              </div>
+              <h3 class="font-rounded font-extrabold text-2xl text-navy">Custom UI Setup</h3>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span class="font-rounded font-black text-4xl text-navy">$199</span>
+                <span class="text-sm font-semibold text-slate-500">AUD one-time</span>
+              </div>
+              <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                Complete transformation of your TV home screen into a calm, large-tile interface built around your favourite channels.
+              </p>
+              <ul class="mt-5 space-y-3 text-sm text-slate-700 font-medium">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  Ad-free, large-tile custom home screen
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  Bloatware &amp; sponsored row removal
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  Technician PIN lock so settings never break
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  Laminated large-print Quick Start guide &amp; fridge magnet
+                </li>
+              </ul>
+            </div>
+            <a href="#quote-booking" class="mt-7 w-full text-center px-5 py-3.5 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-sm transition-colors">
+              Include in Quote
+            </a>
+          </div>
+
+          <!-- Card 2: Plug-and-Play Hardware Bridge -->
+          <div class="rounded-3xl bg-cream border-2 border-slate-200 p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="w-12 h-12 rounded-2xl bg-tileSky/20 text-navy flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25z" /></svg>
+                </span>
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs">For Samsung, LG &amp; Older TVs</span>
+              </div>
+              <h3 class="font-rounded font-extrabold text-2xl text-navy">Plug-and-Play Bridge</h3>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span class="font-rounded font-black text-4xl text-navy">$99</span>
+                <span class="text-sm font-semibold text-slate-500">AUD add-on</span>
+              </div>
+              <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                Have a Samsung (Tizen), LG (webOS), or older non-smart TV? No problem—we plug in our pre-configured streaming stick.
+              </p>
+              <ul class="mt-5 space-y-3 text-sm text-slate-700 font-medium">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  RCM-compliant Australian Google TV dongle
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  HDMI-CEC configured so one remote runs everything
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  Zero risk to your TV's manufacturer warranty
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  Tucks neatly behind your television out of sight
+                </li>
+              </ul>
+            </div>
+            <button type="button" onclick="quickAddAddon('dongle')" class="mt-7 w-full text-center px-5 py-3.5 rounded-xl bg-white hover:bg-navy-soft text-navy border-2 border-navy/20 font-bold text-sm transition-colors cursor-pointer">
+              Add to Estimator (+$99)
+            </button>
+          </div>
+
+          <!-- Card 3: Big-Button Easy Remote -->
+          <div class="rounded-3xl bg-cream border-2 border-slate-200 p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="w-12 h-12 rounded-2xl bg-brandGreen-light text-brandGreen-dark flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" /></svg>
+                </span>
+                <span class="px-3 py-1 rounded-full bg-brandGreen-light text-brandGreen-dark font-bold text-xs">Popular Upgrade</span>
+              </div>
+              <h3 class="font-rounded font-extrabold text-2xl text-navy">Big-Button Easy Remote</h3>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span class="font-rounded font-black text-4xl text-navy">$40</span>
+                <span class="text-sm font-semibold text-slate-500">AUD add-on</span>
+              </div>
+              <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                Replace that confusing 50-button remote with a clean, tactile controller featuring only the buttons you actually need.
+              </p>
+              <ul class="mt-5 space-y-3 text-sm text-slate-700 font-medium">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  Only essentials: Power, Volume, Arrows, OK, Back &amp; Home
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  No accidental Input or Source button presses
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  High-contrast labels for low-vision comfort
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  Pre-paired with fresh batteries included
+                </li>
+              </ul>
+            </div>
+            <button type="button" onclick="quickAddAddon('remote')" class="mt-7 w-full text-center px-5 py-3.5 rounded-xl bg-white hover:bg-navy-soft text-navy border-2 border-navy/20 font-bold text-sm transition-colors cursor-pointer">
+              Add to Estimator (+$40)
+            </button>
+          </div>
+        </div>
+
+        <!-- Family Bundle Offer Banner -->
+        <div class="mt-10 rounded-3xl bg-navy text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+          <div class="flex items-start sm:items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-tileAmber text-slate-950 font-rounded font-black text-xl flex items-center justify-center shrink-0">
+              -$70
+            </div>
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-300">Family Bundle Offer</span>
+              <h3 class="font-rounded font-extrabold text-xl sm:text-2xl mt-0.5">Add a Second TV for a Parent or In-Law for $129</h3>
+              <p class="text-slate-200 text-sm sm:text-base mt-1">
+                Whether it's a bedroom TV or a second household, save $70 on every additional Custom UI Setup booked together.
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="selectFamilyBundle()" class="shrink-0 px-6 py-3.5 rounded-xl bg-brandGreen hover:bg-brandGreen-dark text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+            Price 2 TVs Together
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CARE PLANS COMPARISON ==================== -->
+    <section id="care-plans" class="py-16 lg:py-24 bg-cream border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-3 mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brandGreen-light text-brandGreen-dark font-bold text-xs uppercase tracking-wider">Optional Ongoing Support</span>
+          <h2 class="font-rounded font-black text-3xl sm:text-4xl text-navy">ClearTelly Care Membership Plans</h2>
+          <p class="text-lg text-slate-600">
+            Keep your TV simple forever. Add channels by phone, protect against manufacturer updates, and share family photos—with zero lock-in contracts.
+          </p>
+        </div>
+
+        <!-- 3-Tier Membership Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+
+          <!-- Tier 1: Essential Care ($15/mo) -->
+          <div class="rounded-3xl bg-white border-2 border-slate-200 p-7 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="font-rounded font-extrabold text-2xl text-navy">Essential Care</h3>
+              <p class="text-sm text-slate-600 mt-1">One main TV with simple remote help.</p>
+              <div class="mt-5 flex items-baseline gap-1">
+                <span class="font-rounded font-black text-4xl text-navy">$15</span>
+                <span class="text-slate-500 font-semibold">/ month</span>
+              </div>
+              <ul class="mt-6 space-y-3.5 text-sm text-slate-700 font-medium">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  <span><strong>1 TV</strong> or streaming stick covered</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  Unlimited remote tile &amp; app changes by phone
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  OS update &amp; bloatware protection
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  Priority phone &amp; remote screen support (Mon–Sat)
+                </li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectCarePlan(15)" class="mt-8 w-full px-5 py-3.5 rounded-xl bg-navy-soft hover:bg-navy hover:text-white text-navy font-bold text-sm transition-colors cursor-pointer">
+              Choose Essential ($15/mo)
+            </button>
+          </div>
+
+          <!-- Tier 2: Family Peace of Mind ($25/mo - Most Popular) -->
+          <div class="relative rounded-3xl bg-white border-4 border-brandGreen p-7 flex flex-col justify-between shadow-xl lg:-translate-y-2">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+              <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-brandGreen text-white font-extrabold text-xs uppercase tracking-wider shadow-md">
+                ★ Most Popular
+              </span>
+            </div>
+            <div>
+              <h3 class="font-rounded font-extrabold text-2xl text-navy mt-2">Family Peace of Mind</h3>
+              <p class="text-sm text-slate-600 mt-1">Ideal for seniors &amp; adult children sharing updates.</p>
+              <div class="mt-5 flex items-baseline gap-1">
+                <span class="font-rounded font-black text-5xl text-navy">$25</span>
+                <span class="text-slate-500 font-semibold">/ month</span>
+              </div>
+              <ul class="mt-6 space-y-3.5 text-sm text-slate-700 font-medium">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  <span><strong>Up to 2 TVs</strong> covered (same or linked home)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  <span><strong>Family Photo Screensaver Sync</strong> included</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  Catch-up TV login management (ABC iview, SBS, 7plus, 9Now, 10)
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  <span><strong>1 free in-home visit / year</strong> (50% off extra visits)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  Everything in Essential Care
+                </li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectCarePlan(25)" class="mt-8 w-full px-5 py-4 rounded-xl bg-brandGreen hover:bg-brandGreen-dark text-white font-bold text-base shadow-md transition-colors cursor-pointer">
+              Choose Family Peace of Mind ($25/mo)
+            </button>
+          </div>
+
+          <!-- Tier 3: Whole-Home Concierge ($39/mo) -->
+          <div class="rounded-3xl bg-white border-2 border-slate-200 p-7 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="font-rounded font-extrabold text-2xl text-navy">Whole-Home Concierge</h3>
+              <p class="text-sm text-slate-600 mt-1">Multi-TV homes &amp; total hands-off care.</p>
+              <div class="mt-5 flex items-baseline gap-1">
+                <span class="font-rounded font-black text-4xl text-navy">$39</span>
+                <span class="text-slate-500 font-semibold">/ month</span>
+              </div>
+              <ul class="mt-6 space-y-3.5 text-sm text-slate-700 font-medium">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  <span><strong>Up to 4 TVs</strong> or streaming devices covered</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  Proactive monthly health checks &amp; app refresh
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  <span><strong>2 free in-home visits / year</strong> (router resets, batteries, pairing)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-brandGreen shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                  <span><strong>Same-day priority support</strong> + Family Photo Sync</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectCarePlan(39)" class="mt-8 w-full px-5 py-3.5 rounded-xl bg-navy-soft hover:bg-navy hover:text-white text-navy font-bold text-sm transition-colors cursor-pointer">
+              Choose Whole-Home ($39/mo)
+            </button>
+          </div>
+        </div>
+
+        <!-- Plain-English Australian Consumer Law Promise Bar -->
+        <div class="mt-10 rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-brandGreen-light text-brandGreen-dark flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              </span>
+              <div>
+                <h4 class="font-rounded font-extrabold text-navy text-base">Our Plain-English Australian Consumer Law Promise</h4>
+                <p class="text-sm text-slate-600">No lock-in contracts • 10-business-day cooling-off period • Zero exit fees • Easy 1-click online cancellation anytime.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openCancelModal()" class="text-sm font-bold text-navy underline decoration-2 underline-offset-4 hover:text-brandGreen shrink-0 cursor-pointer">
+              View Online Cancellation Policy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SPOTLIGHT: FAMILY PHOTO SCREENSAVER SYNC ==================== -->
+    <section id="photo-sync" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs uppercase tracking-wider">Included in Family Peace of Mind &amp; Concierge</span>
+          <h2 class="font-rounded font-black text-3xl sm:text-4xl text-navy">Family Photo Screensaver Sync</h2>
+          <p class="text-lg text-slate-600">
+            Turn Mum &amp; Dad’s idle television into a living family window. Relatives send photos from anywhere in Australia—and they appear automatically with zero buttons to press.
+          </p>
+        </div>
+
+        <!-- 3-Step Visual Flow -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative">
+          <!-- Step 1 -->
+          <div class="rounded-3xl bg-cream p-7 border border-slate-200 relative">
+            <div class="w-12 h-12 rounded-2xl bg-tileAmber text-slate-950 font-rounded font-black text-xl flex items-center justify-center mb-5 shadow-sm">
+              1
+            </div>
+            <h3 class="font-rounded font-extrabold text-xl text-navy">Relatives Send Photos Easily</h3>
+            <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+              Adult children and grandkids simply drop photos into a private <strong>Shared Album</strong> (Google Photos, Apple iCloud, or OneDrive) or email them straight to a dedicated family address—no special apps needed.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="rounded-3xl bg-cream p-7 border border-slate-200 relative">
+            <div class="w-12 h-12 rounded-2xl bg-tileSky text-slate-950 font-rounded font-black text-xl flex items-center justify-center mb-5 shadow-sm">
+              2
+            </div>
+            <h3 class="font-rounded font-extrabold text-xl text-navy">Automatic Wi-Fi Sync &amp; Local Storage</h3>
+            <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+              Every 30–60 minutes, new photos quietly download over Wi-Fi straight to local storage on the TV. Even if the NBN drops out, the slideshow keeps playing smoothly without buffering.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="rounded-3xl bg-cream p-7 border border-slate-200 relative">
+            <div class="w-12 h-12 rounded-2xl bg-brandGreen text-white font-rounded font-black text-xl flex items-center justify-center mb-5 shadow-sm">
+              3
+            </div>
+            <h3 class="font-rounded font-extrabold text-xl text-navy">Appears Automatically When Idle</h3>
+            <p class="mt-2.5 text-slate-600 text-sm leading-relaxed">
+              Whenever the TV is left on the Easy Home Screen for 5 minutes, a slow-panning slideshow of grandkids and family moments fades in with a large clock &amp; local weather. Press any key to return to TV.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. WHO WE HELP (INTERACTIVE TABS) ==================== -->
+    <section id="who-we-help" class="py-16 lg:py-24 bg-cream border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-3 mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-navy-soft text-navy font-bold text-xs uppercase tracking-wider">Tailored Solutions</span>
+          <h2 class="font-rounded font-black text-3xl sm:text-4xl text-navy">Who We Help</h2>
+          <p class="text-lg text-slate-600">
+            Whether you’re setting up one living room or a 50-unit retirement village, ClearTelly Care fits your exact needs.
+          </p>
+        </div>
+
+        <!-- Audience Selector Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8" role="tablist" aria-label="Audience segments">
+          <button
+            id="aud-tab-seniors"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            onclick="switchAudience('seniors')"
+            class="px-5 py-3 rounded-xl font-bold text-sm sm:text-base transition-all bg-navy text-white shadow-md cursor-pointer"
+          >
+            Seniors &amp; Independent Living
+          </button>
+          <button
+            id="aud-tab-families"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="switchAudience('families')"
+            class="px-5 py-3 rounded-xl font-bold text-sm sm:text-base transition-all bg-white text-navy border border-slate-200 hover:bg-navy-soft cursor-pointer"
+          >
+            Adult Children &amp; Families
+          </button>
+          <button
+            id="aud-tab-villages"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="switchAudience('villages')"
+            class="px-5 py-3 rounded-xl font-bold text-sm sm:text-base transition-all bg-white text-navy border border-slate-200 hover:bg-navy-soft cursor-pointer"
+          >
+            Retirement Villages &amp; B2B Stays
+          </button>
+        </div>
+
+        <!-- Audience Content Panel -->
+        <div class="bg-white rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-md max-w-5xl mx-auto">
+          <!-- Seniors Panel -->
+          <div id="aud-panel-seniors" class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-brandGreen-light text-brandGreen-dark font-bold text-xs">For Older Australians</span>
+              <h3 class="font-rounded font-extrabold text-2xl sm:text-3xl text-navy">Enjoy Your Favourite Shows Without the Stress</h3>
+              <p class="text-slate-600 leading-relaxed">
+                You shouldn’t need an IT degree just to watch the evening news or ABC iview. We strip away confusing menus, tiny text, and flashing ads, leaving big colourful buttons and a laminated fridge magnet with our local phone number.
+              </p>
+              <ul class="space-y-2.5 text-sm font-medium text-slate-700 pt-1">
+                <li class="flex items-center gap-2.5"><span class="text-brandGreen font-black">✓</span> One-button HOME safety return if you ever get lost</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandGreen font-black">✓</span> Patient, jargon-free Australian phone support</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandGreen font-black">✓</span> Laminated large-print guide left right beside your armchair</li>
+              </ul>
+            </div>
+            <div class="md:col-span-5 bg-cream rounded-2xl p-6 border border-slate-200 space-y-3">
+              <div class="text-xs font-bold uppercase text-slate-500">Included With Every Senior Setup</div>
+              <div class="font-rounded font-extrabold text-lg text-navy">Your 2.5" ClearTelly Fridge Magnet</div>
+              <p class="text-sm text-slate-600">High-contrast reminder showing our local phone number and the simple rule: <em>“Press the HOME button if you get stuck.”</em></p>
+              <a href="#quote-booking" class="inline-block mt-2 px-5 py-3 rounded-xl bg-brandGreen hover:bg-brandGreen-dark text-white font-bold text-sm">Book an In-Home Setup</a>
+            </div>
+          </div>
+
+          <!-- Families Panel -->
+          <div id="aud-panel-families" class="hidden grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs">For Sons, Daughters &amp; Carers</span>
+              <h3 class="font-rounded font-extrabold text-2xl sm:text-3xl text-navy">Retire From Being the Family IT Helpdesk</h3>
+              <p class="text-slate-600 leading-relaxed">
+                Tired of talking Mum through switching back to HDMI 1 over the phone? Nominate yourself as the authorised Family Contact so you can request new apps, send grandkid photos straight to their TV, and let us handle all troubleshooting.
+              </p>
+              <ul class="space-y-2.5 text-sm font-medium text-slate-700 pt-1">
+                <li class="flex items-center gap-2.5"><span class="text-brandGreen font-black">✓</span> Save $70 when bundling a second TV ($129)</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandGreen font-black">✓</span> Send family photos to their TV screensaver from your phone</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandGreen font-black">✓</span> We manage free catch-up TV logins so they never get locked out</li>
+              </ul>
+            </div>
+            <div class="md:col-span-5 bg-cream rounded-2xl p-6 border border-slate-200 space-y-3">
+              <div class="text-xs font-bold uppercase text-slate-500">Best Value For Families</div>
+              <div class="font-rounded font-extrabold text-lg text-navy">Family Peace of Mind ($25/mo)</div>
+              <p class="text-sm text-slate-600">Covers up to 2 TVs, includes Family Photo Sync, catch-up login management, and 1 free in-home visit per year.</p>
+              <button type="button" onclick="selectCarePlan(25)" class="inline-block mt-2 px-5 py-3 rounded-xl bg-brandGreen hover:bg-brandGreen-dark text-white font-bold text-sm cursor-pointer">Estimate Family Plan</button>
+            </div>
+          </div>
+
+          <!-- Villages & B2B Panel -->
+          <div id="aud-panel-villages" class="hidden grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-navy-soft text-navy font-bold text-xs">B2B Commercial &amp; Bulk Deployments</span>
+              <h3 class="font-rounded font-extrabold text-2xl sm:text-3xl text-navy">Retirement Villages, Aged Care &amp; Boutique Stays</h3>
+              <p class="text-slate-600 leading-relaxed">
+                Eliminate resident TV support requests and elevate guest satisfaction. We deploy standardized, centrally managed TV interfaces across 10 to 200+ rooms—complete with branded welcome screens, Wi-Fi QR codes, and village noticeboards.
+              </p>
+              <ul class="space-y-2.5 text-sm font-medium text-slate-700 pt-1">
+                <li class="flex items-center gap-2.5"><span class="text-brandGreen font-black">✓</span> Bulk pilot rates from $149/TV + $10/mo central MDM care</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandGreen font-black">✓</span> Commercial-compliant free-to-air &amp; guest auto-logout modes</li>
+                <li class="flex items-center gap-2.5"><span class="text-brandGreen font-black">✓</span> Push facility announcements or layout updates to every room remotely</li>
+              </ul>
+            </div>
+            <div class="md:col-span-5 bg-navy text-white rounded-2xl p-6 space-y-3">
+              <div class="text-xs font-bold uppercase text-amber-300">10-Room Pilot Program</div>
+              <div class="font-rounded font-extrabold text-lg">Request a Village Demo</div>
+              <p class="text-sm text-slate-200">See how fast our pre-flashed dongles deploy across mixed Samsung, LG, and Sony room TVs.</p>
+              <a href="#quote-booking" class="inline-block mt-2 px-5 py-3 rounded-xl bg-brandGreen hover:bg-brandGreen-dark text-white font-bold text-sm">Request B2B Quote</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. PRIVACY & REMOTE SUPPORT GUARANTEE ==================== -->
+    <section class="py-16 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-3 mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brandGreen-light text-brandGreen-dark font-bold text-xs uppercase tracking-wider">Your Living Room Stays Private</span>
+          <h2 class="font-rounded font-black text-3xl sm:text-4xl text-navy">Our Privacy &amp; Remote Support Guarantee</h2>
+          <p class="text-lg text-slate-600">
+            Trust is everything when inviting a technician into your home. Here is our iron-clad promise in plain English.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="rounded-2xl bg-cream p-6 border border-slate-200">
+            <div class="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" /></svg>
+            </div>
+            <h3 class="font-rounded font-extrabold text-lg text-navy">Active Calls Only</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              We <strong>never</strong> look at your TV screen unannounced. We only connect during an active support call with you or your nominated family helper.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-cream p-6 border border-slate-200">
+            <div class="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" /></svg>
+            </div>
+            <h3 class="font-rounded font-extrabold text-lg text-navy">Zero Screen Recording</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              We never record video or audio from your television or living room. Every remote session ends completely the moment your call finishes.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-cream p-6 border border-slate-200">
+            <div class="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
+            </div>
+            <h3 class="font-rounded font-extrabold text-lg text-navy">Passwords Stay Private</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              We never harvest or store your personal Netflix, banking, or email passwords. You enter personal logins yourself on your remote.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-cream p-6 border border-slate-200">
+            <div class="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.636 5.636a9 9 0 1012.728 0M12 3v9" /></svg>
+            </div>
+            <h3 class="font-rounded font-extrabold text-lg text-navy">One-Click Unenrollment</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Cancel your Care Plan or ask to turn off remote access anytime—we immediately unenroll your TV from our management dashboard.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. INTERACTIVE QUOTE ESTIMATOR & BOOKING FORM ==================== -->
+    <section id="quote-booking" class="py-16 lg:py-24 bg-navy-soft border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-3 mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white text-navy font-bold text-xs uppercase tracking-wider shadow-sm">Instant AUD Calculator</span>
+          <h2 class="font-rounded font-black text-3xl sm:text-4xl text-navy">Estimate Your Setup &amp; Book Online</h2>
+          <p class="text-lg text-slate-700">
+            Configure your exact setup below to see your live upfront and monthly price—no payment required today.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Interactive Controls & Live Summary -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-6">
+            <h3 class="font-rounded font-extrabold text-2xl text-navy">1. Customise Your Package</h3>
+
+            <!-- Number of TVs -->
+            <div>
+              <label class="block text-sm font-bold text-navy mb-2">How many TVs would you like simplified?</label>
+              <div class="grid grid-cols-4 gap-2" role="group" aria-label="Number of TVs">
+                <button type="button" onclick="setTvCount(1)" id="tv-btn-1" class="py-3 rounded-xl font-bold text-base border-2 border-navy bg-navy text-white cursor-pointer transition-all">1 TV</button>
+                <button type="button" onclick="setTvCount(2)" id="tv-btn-2" class="py-3 rounded-xl font-bold text-base border-2 border-slate-200 bg-white text-navy hover:bg-navy-soft cursor-pointer transition-all">2 TVs</button>
+                <button type="button" onclick="setTvCount(3)" id="tv-btn-3" class="py-3 rounded-xl font-bold text-base border-2 border-slate-200 bg-white text-navy hover:bg-navy-soft cursor-pointer transition-all">3 TVs</button>
+                <button type="button" onclick="setTvCount(4)" id="tv-btn-4" class="py-3 rounded-xl font-bold text-base border-2 border-slate-200 bg-white text-navy hover:bg-navy-soft cursor-pointer transition-all">4 TVs</button>
+              </div>
+              <p id="bundle-savings-note" class="text-xs font-semibold text-brandGreen-dark mt-2 hidden">
+                🎉 Family Bundle applied: First TV $199, each additional TV just $129 (saving $70 per extra TV)!
+              </p>
+            </div>
+
+            <!-- Hardware Add-Ons -->
+            <div class="space-y-3">
+              <span class="block text-sm font-bold text-navy">Optional Hardware Add-Ons</span>
+
+              <!-- Toggle: $99 Streaming Dongle -->
+              <label class="flex items-start justify-between gap-4 p-4 rounded-2xl border-2 border-slate-200 hover:border-navy/40 cursor-pointer transition-colors bg-cream/60">
+                <div class="flex items-start gap-3">
+                  <input id="chk-dongle" type="checkbox" onchange="updateQuote()" class="mt-1 w-5 h-5 rounded accent-brandGreen cursor-pointer" />
+                  <div>
+                    <div class="font-bold text-navy text-sm sm:text-base">Plug-and-Play Streaming Dongle ($99 ea)</div>
+                    <div class="text-xs text-slate-600 mt-0.5">Recommended for Samsung (Tizen), LG (webOS), or older non-smart TVs.</div>
+                  </div>
+                </div>
+                <span class="font-rounded font-extrabold text-navy shrink-0">+$99</span>
+              </label>
+
+              <!-- Toggle: $40 Big-Button Easy Remote -->
+              <label class="flex items-start justify-between gap-4 p-4 rounded-2xl border-2 border-slate-200 hover:border-navy/40 cursor-pointer transition-colors bg-cream/60">
+                <div class="flex items-start gap-3">
+                  <input id="chk-remote" type="checkbox" onchange="updateQuote()" class="mt-1 w-5 h-5 rounded accent-brandGreen cursor-pointer" />
+                  <div>
+                    <div class="font-bold text-navy text-sm sm:text-base">Big-Button Easy Remote ($40 ea)</div>
+                    <div class="text-xs text-slate-600 mt-0.5">Simplified universal remote with Power, Volume, Arrows, OK, Back &amp; Home only.</div>
+                  </div>
+                </div>
+                <span class="font-rounded font-extrabold text-navy shrink-0">+$40</span>
+              </label>
+            </div>
+
+            <!-- Care Plan Selection -->
+            <div>
+              <label for="select-care-plan" class="block text-sm font-bold text-navy mb-2">Optional Monthly Care Plan (Cancel Anytime)</label>
+              <select id="select-care-plan" onchange="updateQuote()" class="w-full p-3.5 rounded-xl border-2 border-slate-300 bg-white text-slate-800 font-semibold text-sm sm:text-base focus:border-brandGreen">
+                <option value="0">No Care Plan — One-time setup only ($0/mo)</option>
+                <option value="15">Essential Care — 1 TV, remote help &amp; update protection ($15/mo)</option>
+                <option value="25" selected>Family Peace of Mind — Up to 2 TVs + Family Photo Sync ($25/mo) ★</option>
+                <option value="39">Whole-Home Concierge — Up to 4 TVs + 2 free visits/yr ($39/mo)</option>
+              </select>
+            </div>
+
+            <!-- Live AUD Price Summary Box -->
+            <div class="rounded-2xl bg-navy text-white p-5 sm:p-6 space-y-3">
+              <div class="flex items-center justify-between text-sm text-slate-200">
+                <span id="summary-setup-label">Custom UI Setup (1 TV)</span>
+                <span id="summary-setup-price" class="font-bold">$199</span>
+              </div>
+              <div id="summary-dongle-row" class="hidden flex items-center justify-between text-sm text-slate-200">
+                <span id="summary-dongle-label">Streaming Dongle (×1)</span>
+                <span id="summary-dongle-price" class="font-bold">$99</span>
+              </div>
+              <div id="summary-remote-row" class="hidden flex items-center justify-between text-sm text-slate-200">
+                <span id="summary-remote-label">Big-Button Easy Remote (×1)</span>
+                <span id="summary-remote-price" class="font-bold">$40</span>
+              </div>
+              <div class="border-t border-white/20 pt-3 flex items-baseline justify-between">
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-sky-200 font-bold">Estimated One-Time Total</div>
+                  <div class="font-rounded font-black text-3xl sm:text-4xl text-white" id="total-upfront">$199 AUD</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs uppercase tracking-wider text-amber-300 font-bold">Monthly Care Plan</div>
+                  <div class="font-rounded font-extrabold text-xl sm:text-2xl text-brandGreen-light" id="total-monthly">$25 / mo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Booking Request Form -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200">
+            <div id="booking-form-wrapper">
+              <h3 class="font-rounded font-extrabold text-2xl text-navy mb-1">2. Request Your Setup Visit</h3>
+              <p class="text-sm text-slate-600 mb-6">We’ll call you within 1 business day to confirm your TV model and a convenient time.</p>
+
+              <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="cust-name" class="block text-sm font-bold text-navy mb-1">Your Name *</label>
+                    <input id="cust-name" type="text" required placeholder="e.g. Margaret Smith" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brandGreen text-slate-800" />
+                  </div>
+                  <div>
+                    <label for="cust-phone" class="block text-sm font-bold text-navy mb-1">Phone Number *</label>
+                    <input id="cust-phone" type="tel" required placeholder="e.g. 0412 345 678" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brandGreen text-slate-800" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="cust-email" class="block text-sm font-bold text-navy mb-1">Email Address *</label>
+                    <input id="cust-email" type="email" required placeholder="e.g. name@example.com.au" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brandGreen text-slate-800" />
+                  </div>
+                  <div>
+                    <label for="cust-suburb" class="block text-sm font-bold text-navy mb-1">Suburb &amp; Postcode *</label>
+                    <input id="cust-suburb" type="text" required placeholder="e.g. Merewether 2291" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brandGreen text-slate-800" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="cust-family" class="block text-sm font-bold text-navy mb-1">Optional Family Contact (If booking for a parent)</label>
+                  <input id="cust-family" type="text" placeholder="e.g. Sarah (Daughter) — 0499 888 777" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brandGreen text-slate-800" />
+                </div>
+
+                <div>
+                  <label for="cust-notes" class="block text-sm font-bold text-navy mb-1">TV Brand or Notes (Optional)</label>
+                  <textarea id="cust-notes" rows="2" placeholder="e.g. Samsung 55-inch TV in lounge room, would like ABC iview & Netflix tiles..." class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brandGreen text-slate-800"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 px-6 rounded-xl bg-brandGreen hover:bg-brandGreen-dark text-white font-bold text-base shadow-lg hover:shadow-xl transition-all cursor-pointer">
+                  Request My Setup Booking
+                </button>
+                <p class="text-xs text-center text-slate-500">
+                  No upfront payment today. You only pay once your Easy TV is set up and you’re delighted with it.
+                </p>
+              </form>
+            </div>
+
+            <!-- Instant Booking Confirmation State -->
+            <div id="booking-confirmation" class="hidden text-center py-8 space-y-4">
+              <div class="w-16 h-16 rounded-full bg-brandGreen-light text-brandGreen mx-auto flex items-center justify-center">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              </div>
+              <h3 class="font-rounded font-black text-2xl text-navy">Booking Request Received!</h3>
+              <p class="text-slate-600 max-w-md mx-auto">
+                Thank you, <strong id="confirm-name" class="text-navy"></strong>. We have received your ClearTelly Care estimate (<strong id="confirm-summary" class="text-navy"></strong>) and will call you on <strong id="confirm-phone" class="text-navy"></strong> within 1 business day.
+              </p>
+              <div class="bg-cream rounded-2xl p-4 text-sm text-slate-700 max-w-md mx-auto border border-slate-200">
+                Need to speak with us sooner? Call your local technician directly on <a href="tel:0400123456" class="font-bold text-navy underline">0400 123 456</a>.
+              </div>
+              <button type="button" onclick="resetBookingForm()" class="mt-2 px-5 py-2.5 rounded-xl bg-navy-soft text-navy font-bold text-sm hover:bg-navy hover:text-white transition-colors cursor-pointer">
+                Start Another Estimate
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. FAQ ACCORDION ==================== -->
+    <section id="faq" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center space-y-3 mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-navy-soft text-navy font-bold text-xs uppercase tracking-wider">Common Questions</span>
+          <h2 class="font-rounded font-black text-3xl sm:text-4xl text-navy">Frequently Asked Questions</h2>
+          <p class="text-lg text-slate-600">Clear, plain-English answers about compatibility, Wi-Fi, privacy, and cancelling.</p>
+        </div>
+
+        <div class="space-y-3" id="faq-list">
+          <!-- FAQ 1 -->
+          <div class="rounded-2xl border-2 border-slate-200 overflow-hidden bg-cream/40">
+            <button type="button" onclick="toggleFaq(1)" aria-expanded="true" id="faq-btn-1" class="w-full flex items-center justify-between gap-4 p-5 text-left font-rounded font-extrabold text-lg text-navy hover:bg-navy-soft/50 transition-colors cursor-pointer">
+              <span>Will this work on my Samsung, LG, or older television?</span>
+              <svg id="faq-icon-1" class="w-6 h-6 text-brandGreen shrink-0 transition-transform rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+            </button>
+            <div id="faq-body-1" class="px-5 pb-5 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <strong>Yes—it works on virtually any TV with an HDMI port.</strong> If you have a Sony, TCL, or Hisense running Google TV/Android TV, we install our custom Easy Screen directly onto your TV. If you have a Samsung (Tizen), LG (webOS), or an older non-smart TV, we plug in our pre-configured $99 Plug-and-Play Streaming Dongle and set up HDMI-CEC so one remote controls everything seamlessly.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="rounded-2xl border-2 border-slate-200 overflow-hidden bg-cream/40">
+            <button type="button" onclick="toggleFaq(2)" aria-expanded="false" id="faq-btn-2" class="w-full flex items-center justify-between gap-4 p-5 text-left font-rounded font-extrabold text-lg text-navy hover:bg-navy-soft/50 transition-colors cursor-pointer">
+              <span>Do I need home Wi-Fi or NBN?</span>
+              <svg id="faq-icon-2" class="w-6 h-6 text-brandGreen shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+            </button>
+            <div id="faq-body-2" class="hidden px-5 pb-5 text-slate-700 text-sm sm:text-base leading-relaxed">
+              Yes, a standard home Wi-Fi or NBN connection is needed for catch-up TV apps (like ABC iview, SBS On Demand, and Netflix), Family Photo Sync, and our remote phone support. Free-to-air live television via your wall aerial continues to work even if your internet is temporarily down.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="rounded-2xl border-2 border-slate-200 overflow-hidden bg-cream/40">
+            <button type="button" onclick="toggleFaq(3)" aria-expanded="false" id="faq-btn-3" class="w-full flex items-center justify-between gap-4 p-5 text-left font-rounded font-extrabold text-lg text-navy hover:bg-navy-soft/50 transition-colors cursor-pointer">
+              <span>Can you see my TV screen whenever you want?</span>
+              <svg id="faq-icon-3" class="w-6 h-6 text-brandGreen shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+            </button>
+            <div id="faq-body-3" class="hidden px-5 pb-5 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <strong>Absolutely not.</strong> Our privacy policy strictly forbids unannounced screen viewing. We only connect to view your screen during an active support phone call with you (or your nominated family contact), we never record video or audio, and we never save your streaming passwords.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="rounded-2xl border-2 border-slate-200 overflow-hidden bg-cream/40">
+            <button type="button" onclick="toggleFaq(4)" aria-expanded="false" id="faq-btn-4" class="w-full flex items-center justify-between gap-4 p-5 text-left font-rounded font-extrabold text-lg text-navy hover:bg-navy-soft/50 transition-colors cursor-pointer">
+              <span>How does cancellation work if I no longer need a Care Plan?</span>
+              <svg id="faq-icon-4" class="w-6 h-6 text-brandGreen shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+            </button>
+            <div id="faq-body-4" class="hidden px-5 pb-5 text-slate-700 text-sm sm:text-base leading-relaxed">
+              There are zero lock-in contracts and zero exit fees. You can cancel anytime by calling us, emailing us, or using our 1-click <strong>Cancel Care Plan Online</strong> link in the footer below. You also receive a full 10-business-day cooling-off refund guarantee.
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="rounded-2xl border-2 border-slate-200 overflow-hidden bg-cream/40">
+            <button type="button" onclick="toggleFaq(5)" aria-expanded="false" id="faq-btn-5" class="w-full flex items-center justify-between gap-4 p-5 text-left font-rounded font-extrabold text-lg text-navy hover:bg-navy-soft/50 transition-colors cursor-pointer">
+              <span>Does the Care Plan include Netflix or Foxtel subscriptions?</span>
+              <svg id="faq-icon-5" class="w-6 h-6 text-brandGreen shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+            </button>
+            <div id="faq-body-5" class="hidden px-5 pb-5 text-slate-700 text-sm sm:text-base leading-relaxed">
+              Paid third-party subscriptions (such as Netflix, Stan, Disney+, or Kayo) remain billed directly by those providers. Free Australian catch-up channels—including ABC iview, SBS On Demand, 7plus, 9Now, and 10—are completely free to watch, and we help keep them logged in for you on our Family Peace of Mind plan.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-navy-dark text-slate-200 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+        <!-- Brand & Trust -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <svg class="w-10 h-10 shrink-0" viewBox="0 0 100 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M36 16 L47 28 L69 7" stroke="#5CB85C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="8" y="28" width="84" height="60" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" />
+              <rect x="18" y="38" width="29" height="18" rx="5.5" fill="#F5A623" />
+              <rect x="53" y="38" width="29" height="18" rx="5.5" fill="#E85D44" />
+              <rect x="18" y="61" width="29" height="18" rx="5.5" fill="#5BC0DE" />
+              <rect x="53" y="61" width="29" height="18" rx="5.5" fill="#5CB85C" />
+            </svg>
+            <span class="font-rounded font-extrabold text-2xl text-white">
+              ClearTelly <span class="text-brandGreen-tile">Care</span>
+            </span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed max-w-sm">
+            Making Smart TVs simple, calm, and ad-free for seniors, families, and retirement villages across Australia.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-xs font-semibold text-white">
+              ✓ National Police Checked
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-xs font-semibold text-white">
+              ✓ IT &amp; Public Liability Insured
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 text-xs font-semibold text-white">
+              ✓ RCM-Compliant Hardware
+            </span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-rounded font-bold text-white text-base">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-slate-300">
+            <li><a href="#how-it-works" class="hover:text-white transition-colors">Interactive TV Preview</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Setup &amp; Hardware Pricing</a></li>
+            <li><a href="#care-plans" class="hover:text-white transition-colors">Care Membership Plans</a></li>
+            <li><a href="#photo-sync" class="hover:text-white transition-colors">Family Photo Sync</a></li>
+            <li><a href="#who-we-help" class="hover:text-white transition-colors">Retirement Villages &amp; B2B</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Accessible Cancellation -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-rounded font-bold text-white text-base">Contact &amp; Support</h4>
+          <ul class="space-y-2 text-sm text-slate-300">
+            <li><strong>Phone:</strong> <a href="tel:0400123456" class="text-amber-300 font-bold hover:underline">0400 123 456</a> (Mon–Sat, 8:30am–5:30pm)</li>
+            <li><strong>Email:</strong> <a href="mailto:hello@cleartellycare.com.au" class="hover:underline">hello@cleartellycare.com.au</a></li>
+            <li><strong>Service Area:</strong> Newcastle, Hunter &amp; Australia-wide Remote Care</li>
+          </ul>
+          <div class="pt-3">
+            <button type="button" onclick="openCancelModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold border border-white/20 transition-colors cursor-pointer">
+              Cancel Care Plan Online
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>© 2026 ClearTelly Care Pty Ltd • ABN 12 345 678 901 • All prices in AUD.</p>
+        <p>Australian Consumer Law compliant • No lock-in contracts.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ACCESSIBLE ONLINE CANCELLATION MODAL ==================== -->
+  <div id="cancel-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      <button type="button" onclick="closeCancelModal()" aria-label="Close cancellation window" class="absolute top-5 right-5 p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-navy cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+
+      <div id="cancel-form-view">
+        <span class="inline-block px-3 py-1 rounded-full bg-brandGreen-light text-brandGreen-dark font-bold text-xs mb-2">No Exit Fees • No Phone Call Required</span>
+        <h3 id="cancel-modal-title" class="font-rounded font-black text-2xl text-navy">Cancel Your Care Plan Online</h3>
+        <p class="text-sm text-slate-600 mt-1.5">
+          We believe leaving should be just as easy as joining. Enter your details below to stop future billing immediately and unenroll remote access.
+        </p>
+
+        <form onsubmit="handleCancelSubmit(event)" class="mt-5 space-y-4">
+          <div>
+            <label for="cancel-name" class="block text-sm font-bold text-navy mb-1">Account Holder Name *</label>
+            <input id="cancel-name" type="text" required placeholder="Full name on your plan" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brandGreen" />
+          </div>
+          <div>
+            <label for="cancel-email" class="block text-sm font-bold text-navy mb-1">Email or Phone Number *</label>
+            <input id="cancel-email" type="text" required placeholder="Where we should send your confirmation" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-brandGreen" />
+          </div>
+          <label class="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer">
+            <input type="checkbox" checked class="mt-1 w-4 h-4 accent-brandGreen" />
+            <span>Also immediately unenroll my TV from remote support access.</span>
+          </label>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button type="submit" class="flex-1 py-3.5 px-5 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-sm cursor-pointer">
+              Confirm Cancellation
+            </button>
+            <button type="button" onclick="closeCancelModal()" class="py-3.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">
+              Keep My Plan
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="cancel-success-view" class="hidden text-center py-4 space-y-4">
+        <div class="w-14 h-14 rounded-full bg-brandGreen-light text-brandGreen mx-auto flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+        </div>
+        <h3 class="font-rounded font-black text-2xl text-navy">Care Plan Cancelled</h3>
+        <p class="text-sm text-slate-600">
+          Your cancellation request has been logged with zero exit fees. You will receive a written confirmation shortly, and your Care Plan will remain active until the end of your current paid month.
+        </p>
+        <button type="button" onclick="closeCancelModal()" class="px-6 py-3 rounded-xl bg-navy text-white font-bold text-sm cursor-pointer">
+          Close Window
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // ---------- 1. Senior Accessibility: Text Size Toggle ----------
+    function setTextSize(mode) {
+      const htmlEl = document.documentElement;
+      const btnNormal = document.getElementById('btn-text-normal');
+      const btnLarge = document.getElementById('btn-text-large');
+
+      if (mode === 'large') {
+        htmlEl.classList.add('text-large');
+        btnLarge.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition-all bg-white text-navy shadow-sm cursor-pointer';
+        btnNormal.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition-all text-white hover:bg-white/10 cursor-pointer';
+        btnLarge.setAttribute('aria-pressed', 'true');
+        btnNormal.setAttribute('aria-pressed', 'false');
+      } else {
+        htmlEl.classList.remove('text-large');
+        btnNormal.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition-all bg-white text-navy shadow-sm cursor-pointer';
+        btnLarge.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition-all text-white hover:bg-white/10 cursor-pointer';
+        btnNormal.setAttribute('aria-pressed', 'true');
+        btnLarge.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    // ---------- 2. Mobile Navigation Drawer ----------
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+      const isHidden = menu.classList.contains('hidden');
+
+      menu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (!menu.classList.contains('hidden')) {
+        toggleMobileMenu();
+      }
+    }
+
+    // ---------- 3. Interactive TV Simulator ----------
+    function switchTvMode(mode) {
+      const modes = ['before', 'after', 'photos'];
+      modes.forEach(function (m) {
+        const view = document.getElementById('tv-view-' + m);
+        const tab = document.getElementById('tab-' + m);
+        if (m === mode) {
+          view.classList.remove('hidden');
+          tab.className = 'px-2.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-navy text-white shadow-sm cursor-pointer';
+          tab.setAttribute('aria-selected', 'true');
+        } else {
+          view.classList.add('hidden');
+          tab.className = 'px-2.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-navy cursor-pointer';
+          tab.setAttribute('aria-selected', 'false');
+        }
+      });
+    }
+
+    function simulateTileClick(channelName) {
+      const statusEl = document.getElementById('tv-tile-status');
+      statusEl.innerHTML = '<span class="font-bold text-amber-300">Opening ' + channelName + '...</span><span class="font-bold text-brandGreen-light">1-Click Launch ✓</span>';
+      setTimeout(function () {
+        statusEl.innerHTML = '<span>Zero ads • Settings PIN-locked • Click any tile above to test</span><span class="font-bold text-brandGreen-light">Easy Mode</span>';
+      }, 2400);
+    }
+
+    // Cycle sample captions for Family Photo Sync simulator
+    const familyPhotos = [
+      {
+        sender: 'Sent by Sarah (Daughter) • 12 mins ago',
+        caption: '“Sunday afternoon at Merewether Beach with the grandkids!”'
+      },
+      {
+        sender: 'Sent by Tom (Grandson) • Yesterday',
+        caption: '“Look who just scored his first goal at Saturday soccer!”'
+      },
+      {
+        sender: 'Sent by David (Son) • 2 days ago',
+        caption: '“Our garden roses are finally in full bloom — love to Mum & Dad.”'
+      }
+    ];
+    let currentPhotoIdx = 0;
+
+    function nextPhotoCaption() {
+      currentPhotoIdx = (currentPhotoIdx + 1) % familyPhotos.length;
+      document.getElementById('photo-sender').textContent = familyPhotos[currentPhotoIdx].sender;
+      document.getElementById('photo-caption').textContent = familyPhotos[currentPhotoIdx].caption;
+    }
+
+    // ---------- 4. Who We Help Audience Tabs ----------
+    function switchAudience(aud) {
+      const audiences = ['seniors', 'families', 'villages'];
+      audiences.forEach(function (a) {
+        const panel = document.getElementById('aud-panel-' + a);
+        const tab = document.getElementById('aud-tab-' + a);
+        if (a === aud) {
+          panel.classList.remove('hidden');
+          tab.className = 'px-5 py-3 rounded-xl font-bold text-sm sm:text-base transition-all bg-navy text-white shadow-md cursor-pointer';
+          tab.setAttribute('aria-selected', 'true');
+        } else {
+          panel.classList.add('hidden');
+          tab.className = 'px-5 py-3 rounded-xl font-bold text-sm sm:text-base transition-all bg-white text-navy border border-slate-200 hover:bg-navy-soft cursor-pointer';
+          tab.setAttribute('aria-selected', 'false');
+        }
+      });
+    }
+
+    // ---------- 5. Interactive Quote Estimator ----------
+    let tvCount = 1;
+
+    function setTvCount(count) {
+      tvCount = count;
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById('tv-btn-' + i);
+        if (i === count) {
+          btn.className = 'py-3 rounded-xl font-bold text-base border-2 border-navy bg-navy text-white cursor-pointer transition-all';
+        } else {
+          btn.className = 'py-3 rounded-xl font-bold text-base border-2 border-slate-200 bg-white text-navy hover:bg-navy-soft cursor-pointer transition-all';
+        }
+      }
+      updateQuote();
+    }
+
+    function updateQuote() {
+      const hasDongle = document.getElementById('chk-dongle').checked;
+      const hasRemote = document.getElementById('chk-remote').checked;
+      const monthlyPlan = parseInt(document.getElementById('select-care-plan').value, 10) || 0;
+
+      // Pricing logic: First TV $199, each additional TV $129 (Family Bundle)
+      const setupCost = 199 + (tvCount - 1) * 129;
+      const dongleCost = hasDongle ? tvCount * 99 : 0;
+      const remoteCost = hasRemote ? tvCount * 40 : 0;
+      const totalUpfront = setupCost + dongleCost + remoteCost;
+
+      // Update bundle note
+      const bundleNote = document.getElementById('bundle-savings-note');
+      if (tvCount > 1) {
+        const saved = (tvCount - 1) * 70;
+        bundleNote.textContent = '🎉 Family Bundle applied: First TV $199, extra TVs $129 each (saving $' + saved + ' AUD)!';
+        bundleNote.classList.remove('hidden');
+      } else {
+        bundleNote.classList.add('hidden');
+      }
+
+      // Update summary rows
+      document.getElementById('summary-setup-label').textContent = 'Custom UI Setup (' + tvCount + (tvCount === 1 ? ' TV)' : ' TVs)');
+      document.getElementById('summary-setup-price').textContent = '$' + setupCost;
+
+      const dongleRow = document.getElementById('summary-dongle-row');
+      if (hasDongle) {
+        dongleRow.classList.remove('hidden');
+        document.getElementById('summary-dongle-label').textContent = 'Plug-and-Play Dongle (×' + tvCount + ')';
+        document.getElementById('summary-dongle-price').textContent = '$' + dongleCost;
+      } else {
+        dongleRow.classList.add('hidden');
+      }
+
+      const remoteRow = document.getElementById('summary-remote-row');
+      if (hasRemote) {
+        remoteRow.classList.remove('hidden');
+        document.getElementById('summary-remote-label').textContent = 'Big-Button Easy Remote (×' + tvCount + ')';
+        document.getElementById('summary-remote-price').textContent = '$' + remoteCost;
+      } else {
+        remoteRow.classList.add('hidden');
+      }
+
+      document.getElementById('total-upfront').textContent = '$' + totalUpfront + ' AUD';
+      document.getElementById('total-monthly').textContent = monthlyPlan > 0 ? '$' + monthlyPlan + ' / mo' : '$0 / mo';
+    }
+
+    // Shortcut helpers from Service & Care Plan cards
+    function quickAddAddon(type) {
+      if (type === 'dongle') document.getElementById('chk-dongle').checked = true;
+      if (type === 'remote') document.getElementById('chk-remote').checked = true;
+      updateQuote();
+      document.getElementById('quote-booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectFamilyBundle() {
+      setTvCount(2);
+      document.getElementById('select-care-plan').value = '25';
+      updateQuote();
+      document.getElementById('quote-booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectCarePlan(price) {
+      document.getElementById('select-care-plan').value = String(price);
+      updateQuote();
+      document.getElementById('quote-booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Booking Form Submission (No alert())
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const upfront = document.getElementById('total-upfront').textContent;
+      const monthly = document.getElementById('total-monthly').textContent;
+
+      document.getElementById('confirm-name').textContent = name;
+      document.getElementById('confirm-phone').textContent = phone;
+      document.getElementById('confirm-summary').textContent = upfront + ' upfront + ' + monthly;
+
+      document.getElementById('booking-form-wrapper').classList.add('hidden');
+      document.getElementById('booking-confirmation').classList.remove('hidden');
+    }
+
+    function resetBookingForm() {
+      document.getElementById('booking-form').reset();
+      document.getElementById('booking-confirmation').classList.add('hidden');
+      document.getElementById('booking-form-wrapper').classList.remove('hidden');
+    }
+
+    // ---------- 6. FAQ Accordion ----------
+    function toggleFaq(num) {
+      const body = document.getElementById('faq-body-' + num);
+      const icon = document.getElementById('faq-icon-' + num);
+      const btn = document.getElementById('faq-btn-' + num);
+      const isHidden = body.classList.contains('hidden');
+
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    }
+
+    // ---------- 7. Online Cancellation Modal ----------
+    function openCancelModal() {
+      document.getElementById('cancel-form-view').classList.remove('hidden');
+      document.getElementById('cancel-success-view').classList.add('hidden');
+      document.getElementById('cancel-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCancelModal() {
+      document.getElementById('cancel-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleCancelSubmit(event) {
+      event.preventDefault();
+      document.getElementById('cancel-form-view').classList.add('hidden');
+      document.getElementById('cancel-success-view').classList.remove('hidden');
+    }
+
+    // Initialize quote totals on page load
+    window.addEventListener('DOMContentLoaded', function () {
+      updateQuote();
+    });
+  </script>
+</body>
+</html>
